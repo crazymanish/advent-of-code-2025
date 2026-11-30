@@ -31,9 +31,6 @@ playground.xcworkspace
 
 .build/
 
-# Personal Advent of Code inputs
-2026/Sources/Day*/input.txt
-
 # CocoaPods
 #
 # We recommend against adding the Pods directory to your .gitignore. However

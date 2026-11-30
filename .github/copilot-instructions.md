@@ -12,7 +12,7 @@ AdventOfCode2025/
 ├── Sources/
 │   ├── Day01/          # Each day in separate module
 │   │   ├── Day01.swift # Solution implementation
-│   │   └── input.txt   # Puzzle input (DO NOT commit to public repos)
+│   │   └── input.txt   # Puzzle input
 │   └── Utilities/      # Shared helpers (parsing, grid, etc.)
 ├── Tests/              # Unit tests per day
 └── Package.swift
@@ -56,5 +56,4 @@ swift test            # Run all tests
 
 ## Input Handling
 - Store puzzle input in `input.txt` per day directory
-- Never commit personal puzzle inputs to public repositories (AoC ToS)
 - Parse lazily if input is large; use `String.SubSequence` to avoid copies

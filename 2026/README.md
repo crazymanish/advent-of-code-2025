@@ -16,7 +16,7 @@ swift test
 When the puzzle is available, put your personal input in
 `Sources/Day01/input.txt`, then add the solution and example tests. Run Day 1
 from this directory so it can find the input file. It reports an error if the
-file is missing or cannot be read. Personal 2026 input files are ignored by Git.
+file is missing or cannot be read. Input files can be tracked alongside solutions.
 For each subsequent day, add a source directory, an executable target in
 `Package.swift`, and a corresponding test target. Document time and space
 complexity for both parts as you solve them.

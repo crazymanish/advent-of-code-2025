@@ -146,7 +146,7 @@ AdventOfCode2025/
 - Each solution includes comprehensive documentation with algorithm explanations
 - Time and space complexity analysis provided for all solutions
 - Example test cases included from puzzle descriptions
-- The existing 2025 input files are tracked; new 2026 inputs are ignored.
+- Puzzle input files can be tracked alongside the solutions.
 
 ## License
 
