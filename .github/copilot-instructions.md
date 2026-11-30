@@ -1,5 +1,8 @@
 # Copilot Instructions for Advent of Code 2025
 
+The 2026 event lives in the separate `2026/` Swift package. Apply the same
+per-day conventions there, without changing the existing 2025 targets.
+
 ## Project Overview
 Swift-based solutions for [Advent of Code 2025](https://adventofcode.com/2025). Each day's puzzle has two parts with shared input.
 

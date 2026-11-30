@@ -1,5 +1,7 @@
 # Advent of Code 2025 🎄
 
+For the new event, see the separate [2026 package](2026/README.md).
+
 Swift solutions for [Advent of Code 2025](https://adventofcode.com/2025)
 
 ## Progress
@@ -144,7 +146,7 @@ AdventOfCode2025/
 - Each solution includes comprehensive documentation with algorithm explanations
 - Time and space complexity analysis provided for all solutions
 - Example test cases included from puzzle descriptions
-- Input files are gitignored (per Advent of Code's Terms of Service)
+- The existing 2025 input files are tracked; new 2026 inputs are ignored.
 
 ## License
 
