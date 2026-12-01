@@ -24,6 +24,16 @@ time, and sorting the k tallies takes O(k log k) time.
 See the [Swift solution](Sources/Day01/Day01.swift) and
 [example test](Tests/Day01Tests/Day01Tests.swift).
 
+## Day 2 · Getting ready
+
+When Day 2 opens, paste the Part 1 prompt (including its example) into the
+Codex chat and attach or paste your full input. Once you submit Part 1,
+paste the Part 2 prompt in the same chat and reuse the same input.
+
+The workflow is to give you each answer first so you can submit it. After
+you confirm both submissions, finish the Swift solution, add example tests,
+and write the walkthrough. The Day 2 starter runs with `swift run Day02`.
+
 ## Getting started
 
 From this directory:
