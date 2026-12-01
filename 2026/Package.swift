@@ -6,7 +6,7 @@ let package = Package(
     name: "AdventOfCode2026",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "Day01", path: "Sources/Day01"),
+        .executableTarget(name: "Day01", path: "Sources/Day01", exclude: ["input.txt"]),
         .testTarget(name: "Day01Tests", dependencies: ["Day01"], path: "Tests/Day01Tests")
     ]
 )

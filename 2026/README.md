@@ -1,7 +1,28 @@
 # Advent of Code 2026 🎄
 
 Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
-Day 1 is a starting point; its puzzle and solution have not been added yet.
+
+## Day 1 · Dusty Shed
+
+Both parts start by making a tally for each container ID. Every time an ID
+appears in the list, add one to its count. The count tells you which IDs to
+pick. The final multiplication uses the IDs themselves.
+
+| Part | Which IDs to pick | Example | Answer for this input |
+| --- | --- | --- | --- |
+| 1 | The three highest counts | `57 × 43 × 76 = 186276` | `272 × 533 × 271 = 39288496` |
+| 2 | The three lowest counts | `55 × 45 × 78 = 193050` | `281 × 468 × 777 = 102181716` |
+
+For example, ID `55` appears once and ID `45` appears twice. Sorting the
+tallies from smallest to largest puts them first for Part 2, followed by
+`78`, which appears three times. Part 1 sorts in the opposite direction.
+
+Each part takes O(n + k log k) time and O(n + k) extra space, where n is the
+input length and k is the number of distinct IDs. Reading the IDs takes O(n)
+time, and sorting the k tallies takes O(k log k) time.
+
+See the [Swift solution](Sources/Day01/Day01.swift) and
+[example test](Tests/Day01Tests/Day01Tests.swift).
 
 ## Getting started
 
@@ -13,10 +34,9 @@ swift run Day01
 swift test
 ```
 
-When the puzzle is available, put your personal input in
-`Sources/Day01/input.txt`, then add the solution and example tests. Run Day 1
-from this directory so it can find the input file. It reports an error if the
-file is missing or cannot be read. Input files can be tracked alongside solutions.
+Run Day 1 from this directory. It reads your puzzle input from
+`Sources/Day01/input.txt` and reports an error if the file is missing or
+cannot be read.
 For each subsequent day, add a source directory, an executable target in
 `Package.swift`, and a corresponding test target. Document time and space
 complexity for both parts as you solve them.
