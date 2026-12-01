@@ -2,16 +2,23 @@
 
 Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 
+## Progress
+
+| Day | Title | Part 1 | Part 2 | Solution | Tests |
+| --- | --- | --- | --- | --- | --- |
+| [01](https://adventofcode.com/2026/day/1) | Dusty Shed | Solved | Solved | [Swift](Sources/Day01/Day01.swift) | [Tests](Tests/Day01Tests/Day01Tests.swift) |
+| 02 | Pending | Pending | Pending | [Starter](Sources/Day02/Day02.swift) | — |
+
 ## Day 1 · Dusty Shed
 
 Both parts start by making a tally for each container ID. Every time an ID
 appears in the list, add one to its count. The count tells you which IDs to
 pick. The final multiplication uses the IDs themselves.
 
-| Part | Which IDs to pick | Example | Answer for this input |
-| --- | --- | --- | --- |
-| 1 | The three highest counts | `57 × 43 × 76 = 186276` | `272 × 533 × 271 = 39288496` |
-| 2 | The three lowest counts | `55 × 45 × 78 = 193050` | `281 × 468 × 777 = 102181716` |
+- **Part 1** picks the three IDs with the highest counts. The example
+  gives `57 × 43 × 76 = 186276`.
+- **Part 2** picks the three IDs with the lowest counts. The example
+  gives `55 × 45 × 78 = 193050`.
 
 For example, ID `55` appears once and ID `45` appears twice. Sorting the
 tallies from smallest to largest puts them first for Part 2, followed by
@@ -20,9 +27,6 @@ tallies from smallest to largest puts them first for Part 2, followed by
 Each part takes O(n + k log k) time and O(n + k) extra space, where n is the
 input length and k is the number of distinct IDs. Reading the IDs takes O(n)
 time, and sorting the k tallies takes O(k log k) time.
-
-See the [Swift solution](Sources/Day01/Day01.swift) and
-[example test](Tests/Day01Tests/Day01Tests.swift).
 
 ## Day 2 · Getting ready
 

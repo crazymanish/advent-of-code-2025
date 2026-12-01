@@ -52,6 +52,7 @@ swift test            # Run all tests
 - Give Part 1 first so the user can submit it and unlock Part 2. Once the Part 2 prompt is available, compute and share that answer the same way.
 - After the user confirms both answers are submitted, finish and polish the Swift solution, add example tests for both parts, and document time and space complexity.
 - In that same follow-up, add a plain-language explanation to the year's README covering the shared approach, what changes in Part 2, and how the approach works on the puzzle example.
+- Update the README progress table with each part's status and links to the solution and tests. Use only example results in the walkthrough and keep personal puzzle answers out of the README.
 
 ## Git workflow
 - When asked to commit a day's solution, review the staged and unstaged changes, run the day's tests, and commit only the relevant solution, tests, and documentation. Include repository instruction changes when requested.
