@@ -53,6 +53,13 @@ swift test            # Run all tests
 - After the user confirms both answers are submitted, finish and polish the Swift solution, add example tests for both parts, and document time and space complexity.
 - In that same follow-up, add a plain-language explanation to the year's README covering the shared approach, what changes in Part 2, and how the approach works on the puzzle example.
 
+## Git workflow
+- When asked to commit a day's solution, review the staged and unstaged changes, run the day's tests, and commit only the relevant solution, tests, and documentation. Include repository instruction changes when requested.
+- Track each day's `input.txt` alongside the solution, following the 2025 convention. Keep the input in a separate commit so the solution can be pushed independently.
+- When asked to push, verify the remote, branch, and commits being sent. The usual destination for this repository is `origin/main` on `crazymanish/advent-of-code-2025`.
+- Push a personal input commit only when the user explicitly authorizes sending that input to the destination. If authorization is missing or the push is blocked, push the authorized solution changes when possible and report the input commit's local status.
+- After a commit or push, report the commit hash and verify the resulting branch status.
+
 ## Conventions
 - Keep solutions self-contained per day; extract to `Utilities/` only when reused 3+ times
 - Prefer `Int` over other numeric types unless puzzle requires otherwise
