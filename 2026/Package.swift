@@ -8,6 +8,7 @@ let package = Package(
     targets: [
         .executableTarget(name: "Day01", path: "Sources/Day01", exclude: ["input.txt"]),
         .executableTarget(name: "Day02", path: "Sources/Day02", exclude: ["input.txt"]),
+        .executableTarget(name: "Day03", path: "Sources/Day03"),
         .testTarget(name: "Day01Tests", dependencies: ["Day01"], path: "Tests/Day01Tests"),
         .testTarget(name: "Day02Tests", dependencies: ["Day02"], path: "Tests/Day02Tests")
     ]
