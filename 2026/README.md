@@ -9,6 +9,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [01](https://adventofcode.com/2026/day/1) | Dusty Shed | Solved | Solved | [Swift](Sources/Day01/Day01.swift) | [Tests](Tests/Day01Tests/Day01Tests.swift) |
 | [02](https://adventofcode.com/2026/day/2) | Fulminating Farmland | Solved | Solved | [Swift](Sources/Day02/Day02.swift) | [Tests](Tests/Day02Tests/Day02Tests.swift) |
 | [03](https://adventofcode.com/2026/day/3) | Foggy Forest | Solved | Solved | [Swift](Sources/Day03/Day03.swift) | [Tests](Tests/Day03Tests/Day03Tests.swift) |
+| 04 | Pending | Pending | Pending | [Starter](Sources/Day04/Day04.swift) | — |
 
 ## Day 1 · Dusty Shed
 
