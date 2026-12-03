@@ -8,7 +8,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | --- | --- | --- | --- | --- | --- |
 | [01](https://adventofcode.com/2026/day/1) | Dusty Shed | Solved | Solved | [Swift](Sources/Day01/Day01.swift) | [Tests](Tests/Day01Tests/Day01Tests.swift) |
 | [02](https://adventofcode.com/2026/day/2) | Fulminating Farmland | Solved | Solved | [Swift](Sources/Day02/Day02.swift) | [Tests](Tests/Day02Tests/Day02Tests.swift) |
-| 03 | Pending | Pending | Pending | [Starter](Sources/Day03/Day03.swift) | — |
+| [03](https://adventofcode.com/2026/day/3) | Foggy Forest | Solved | Solved | [Swift](Sources/Day03/Day03.swift) | [Tests](Tests/Day03Tests/Day03Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -48,6 +48,28 @@ the same color takes a full lap of six steps.
 Both parts take O(n) time and O(1) extra space for n input characters.
 Part 1 keeps the current color and distance. Part 2 also keeps six counts.
 
+## Day 3 · Foggy Forest
+
+Both parts store the tree coordinates in a set. That makes it quick to
+check whether a candidate corner contains a tree.
+
+- **Part 1** treats each tree as the top-left corner. For each side length
+  that fits in the map, move that far right, down, and both right and down.
+  If all three positions contain trees, count one square. In the example
+  with trees in the four corners of a 5×5 map, the top-left tree finds
+  exactly one square with side length four.
+- **Part 2** treats each pair of trees as opposite corners. Rotate their
+  diagonal 90° around its midpoint to find the other two corners. Both
+  corners must land on grid cells with trees. In the diamond example,
+  rotating the line between the left and right trees gives the top and
+  bottom trees. The square is found again from that second diagonal, so
+  divide the diagonal count by two.
+
+Parsing takes O(width × height) time and O(height + T) extra space for the
+row slices and T tree coordinates. After parsing, Part 1 takes
+O(T × min(width, height)) time and O(1) extra space. Part 2 takes O(T²) time
+and O(T) extra space for the list of trees used to enumerate pairs.
+
 ## Getting started
 
 From this directory:
@@ -56,6 +78,7 @@ From this directory:
 swift build
 swift run Day01
 swift run Day02
+swift run Day03
 swift test
 ```
 
