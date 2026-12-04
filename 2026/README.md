@@ -9,7 +9,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [01](https://adventofcode.com/2026/day/1) | Dusty Shed | Solved | Solved | [Swift](Sources/Day01/Day01.swift) | [Tests](Tests/Day01Tests/Day01Tests.swift) |
 | [02](https://adventofcode.com/2026/day/2) | Fulminating Farmland | Solved | Solved | [Swift](Sources/Day02/Day02.swift) | [Tests](Tests/Day02Tests/Day02Tests.swift) |
 | [03](https://adventofcode.com/2026/day/3) | Foggy Forest | Solved | Solved | [Swift](Sources/Day03/Day03.swift) | [Tests](Tests/Day03Tests/Day03Tests.swift) |
-| 04 | Pending | Pending | Pending | [Starter](Sources/Day04/Day04.swift) | — |
+| [04](https://adventofcode.com/2026/day/4) | Perilous Pier | Solved | Solved | [Swift](Sources/Day04/Day04.swift) | [Tests](Tests/Day04Tests/Day04Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -71,6 +71,27 @@ row slices and T tree coordinates. After parsing, Part 1 takes
 O(T × min(width, height)) time and O(1) extra space. Part 2 takes O(T²) time
 and O(T) extra space for the list of trees used to enumerate pairs.
 
+## Day 4 · Perilous Pier
+
+For a repeat of length `p`, barcode position `i` uses instruction slot
+`i % p`, counting from zero. A candidate length works if every known color
+that lands in the same slot agrees. Question marks impose no constraints.
+Try lengths from one upward and stop at the first one that works.
+
+- **Part 1** starts the slot numbering over on each line and adds the
+  shortest lengths. For `?rv`, one slot fails because it would need to
+  print both red and violet. Two slots work because red goes in slot 1 and
+  violet in slot 0, giving `vrv`. The six example barcodes total `16`.
+- **Part 2** joins the lines before checking any lengths, so slots carry
+  across line breaks. The joined example needs `16` instructions, and
+  `rrovbrgogryybvro` is one repeat that works.
+
+The solver scans the input once and checks only known colors for each
+candidate length. With N input bytes, K known colors, and minimum length P,
+Part 2 takes O(N + K × P) time and O(N) extra space. Part 1 takes
+O(N + Σ(Kᵢ × Pᵢ)) time across the lines and O(R + L) extra space for R line
+slices and working storage for the longest barcode of length L.
+
 ## Getting started
 
 From this directory:
@@ -80,6 +101,7 @@ swift build
 swift run Day01
 swift run Day02
 swift run Day03
+swift run Day04
 swift test
 ```
 
