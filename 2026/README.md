@@ -10,7 +10,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [02](https://adventofcode.com/2026/day/2) | Fulminating Farmland | Solved | Solved | [Swift](Sources/Day02/Day02.swift) | [Tests](Tests/Day02Tests/Day02Tests.swift) |
 | [03](https://adventofcode.com/2026/day/3) | Foggy Forest | Solved | Solved | [Swift](Sources/Day03/Day03.swift) | [Tests](Tests/Day03Tests/Day03Tests.swift) |
 | [04](https://adventofcode.com/2026/day/4) | Perilous Pier | Solved | Solved | [Swift](Sources/Day04/Day04.swift) | [Tests](Tests/Day04Tests/Day04Tests.swift) |
-| 05 | Pending | Pending | Pending | [Starter](Sources/Day05/Day05.swift) | — |
+| [05](https://adventofcode.com/2026/day/5) | Rhythmic Factory | Solved | Solved | [Swift](Sources/Day05/Day05.swift) | [Tests](Tests/Day05Tests/Day05Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -93,6 +93,25 @@ Part 2 takes O(N + K × P) time and O(N) extra space. Part 1 takes
 O(N + Σ(Kᵢ × Pᵢ)) time across the lines and O(R + L) extra space for R line
 slices and working storage for the longest barcode of length L.
 
+## Day 5 · Rhythmic Factory
+
+Treat each display value as a state and each button as a move to another
+state. Start at `0` and explore the moves one press at a time. When the same
+number appears by two different routes, its next moves are identical. We
+keep it only once and sum all the distinct values at the end.
+
+- **Part 1** stops after three layers of button presses. In the example,
+  `[9][oct]` reaches `11` in two presses, then `[bksp]` reaches `1`
+  in the third. The example's 21 distinct values sum to `4268`.
+- **Part 2** keeps exploring until there are no new display values. A button
+  that would produce more than four digits leaves the display as it was,
+  so it adds nothing to the search. There are only 10,000 possible display
+  values, from `0` through `9999`. The example values sum to `35332647`.
+
+After parsing, both parts take O(S × B × D) time and O(S + D) extra
+space, where S is the number of reachable displays, B is the number of
+buttons, and D bounds the digits processed by one button operation.
+
 ## Getting started
 
 From this directory:
@@ -103,6 +122,7 @@ swift run Day01
 swift run Day02
 swift run Day03
 swift run Day04
+swift run Day05
 swift test
 ```
 
