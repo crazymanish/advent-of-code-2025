@@ -11,6 +11,7 @@ let package = Package(
         .executableTarget(name: "Day03", path: "Sources/Day03", exclude: ["input.txt"]),
         .executableTarget(name: "Day04", path: "Sources/Day04", exclude: ["input.txt"]),
         .executableTarget(name: "Day05", path: "Sources/Day05", exclude: ["input.txt"]),
+        .executableTarget(name: "Day06", path: "Sources/Day06"),
         .testTarget(name: "Day01Tests", dependencies: ["Day01"], path: "Tests/Day01Tests"),
         .testTarget(name: "Day02Tests", dependencies: ["Day02"], path: "Tests/Day02Tests"),
         .testTarget(name: "Day03Tests", dependencies: ["Day03"], path: "Tests/Day03Tests"),
