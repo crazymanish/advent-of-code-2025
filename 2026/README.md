@@ -12,6 +12,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [04](https://adventofcode.com/2026/day/4) | Perilous Pier | Solved | Solved | [Swift](Sources/Day04/Day04.swift) | [Tests](Tests/Day04Tests/Day04Tests.swift) |
 | [05](https://adventofcode.com/2026/day/5) | Rhythmic Factory | Solved | Solved | [Swift](Sources/Day05/Day05.swift) | [Tests](Tests/Day05Tests/Day05Tests.swift) |
 | [06](https://adventofcode.com/2026/day/6) | Obscured Airfield | Solved | Solved | [Swift](Sources/Day06/Day06.swift) | [Tests](Tests/Day06Tests/Day06Tests.swift) |
+| 07 | Pending | Pending | Pending | [Starter](Sources/Day07/Day07.swift) | — |
 
 ## Day 1 · Dusty Shed
 
