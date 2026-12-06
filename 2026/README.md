@@ -11,7 +11,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [03](https://adventofcode.com/2026/day/3) | Foggy Forest | Solved | Solved | [Swift](Sources/Day03/Day03.swift) | [Tests](Tests/Day03Tests/Day03Tests.swift) |
 | [04](https://adventofcode.com/2026/day/4) | Perilous Pier | Solved | Solved | [Swift](Sources/Day04/Day04.swift) | [Tests](Tests/Day04Tests/Day04Tests.swift) |
 | [05](https://adventofcode.com/2026/day/5) | Rhythmic Factory | Solved | Solved | [Swift](Sources/Day05/Day05.swift) | [Tests](Tests/Day05Tests/Day05Tests.swift) |
-| 06 | Pending | Pending | Pending | [Starter](Sources/Day06/Day06.swift) | — |
+| [06](https://adventofcode.com/2026/day/6) | Obscured Airfield | Solved | Solved | [Swift](Sources/Day06/Day06.swift) | [Tests](Tests/Day06Tests/Day06Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -113,6 +113,27 @@ After parsing, both parts take O(S × B × D) time and O(S + D) extra
 space, where S is the number of reachable displays, B is the number of
 buttons, and D bounds the digits processed by one button operation.
 
+## Day 6 · Obscured Airfield
+
+Each wire connects neighbors in both directions. A corner has exactly two
+wires. Pick a corner as the origin and use breadth-first search to count
+the shortest wire paths from it and from a neighboring corner of the square.
+If the corners are at `(0, 0)` and `(s, 0)`, a light at `(x, y)` is
+`x + y` steps from the first and `s - x + y` steps from the second. The
+difference gives `x`, then the first distance gives `y`.
+
+- **Part 1** picks the light halfway along both axes. In the 3×3 example,
+  this is the light at local coordinate `(1, 1)`, which has ID `6`.
+- **Part 2** tries the eight combinations of swapping the axes and
+  flipping their directions. For each, it shifts the grid to put one
+  anchor in place and checks the other anchors. In the example, the
+  unique matching orientation puts light `7` at `12,22`.
+
+Reconstructing the grid takes O(V + E) time and space for V lights and E
+wires. After reconstruction, Part 1 reads the saved center in O(1) time.
+Part 2 takes O(A) time for A anchors because it tries eight orientations.
+Both parts use O(1) extra space after reconstruction.
+
 ## Getting started
 
 From this directory:
@@ -124,6 +145,7 @@ swift run Day02
 swift run Day03
 swift run Day04
 swift run Day05
+swift run Day06
 swift test
 ```
 
