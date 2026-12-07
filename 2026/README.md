@@ -12,7 +12,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [04](https://adventofcode.com/2026/day/4) | Perilous Pier | Solved | Solved | [Swift](Sources/Day04/Day04.swift) | [Tests](Tests/Day04Tests/Day04Tests.swift) |
 | [05](https://adventofcode.com/2026/day/5) | Rhythmic Factory | Solved | Solved | [Swift](Sources/Day05/Day05.swift) | [Tests](Tests/Day05Tests/Day05Tests.swift) |
 | [06](https://adventofcode.com/2026/day/6) | Obscured Airfield | Solved | Solved | [Swift](Sources/Day06/Day06.swift) | [Tests](Tests/Day06Tests/Day06Tests.swift) |
-| 07 | Pending | Pending | Pending | [Starter](Sources/Day07/Day07.swift) | — |
+| [07](https://adventofcode.com/2026/day/7) | Lava Flows | Solved | Solved | [Swift](Sources/Day07/Day07.swift) | [Tests](Tests/Day07Tests/Day07Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -135,6 +135,26 @@ wires. After reconstruction, Part 1 reads the saved center in O(1) time.
 Part 2 takes O(A) time for A anchors because it tries eight orientations.
 Both parts use O(1) extra space after reconstruction.
 
+## Day 7 · Lava Flows
+
+Each clue becomes an equation. A fixed location is `A = (x, y)`, an offset
+is `B - A = (dx, dy)`, and a midpoint is `2M - A - B = (0, 0)`. The solver
+uses the same coefficients for both axes. It combines equations to cancel
+other names, saving the target name for last. Keeping the equations in
+integer form avoids rounding even when an intermediate location is fractional.
+
+- **Part 1** solves for `SHOVEL`. In the puzzle example, the clues give
+  `D = (10501,13717)` and then `C = (10410,13777)`. Averaging `C` and
+  `F = (9960,13817)` puts the shovel at `10185,13797`.
+- **Part 2** solves for `X`, which can appear on the right-hand side of a
+  clue. In a small test example, if `M` is halfway between `X` and `A`,
+  `M = (10,20)`, and `A = X + (4,-2)`, then `M = X + (2,-1)`. Working
+  backward gives `X = (8,21)`.
+
+For M clues and N distinct names, each part takes O(M × N²) time and
+O(M + N²) space in the worst case. The solver stores only nonzero
+coefficients, so a clue that mentions few names starts with a small row.
+
 ## Getting started
 
 From this directory:
@@ -147,6 +167,7 @@ swift run Day03
 swift run Day04
 swift run Day05
 swift run Day06
+swift run Day07
 swift test
 ```
 
