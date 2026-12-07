@@ -13,6 +13,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [05](https://adventofcode.com/2026/day/5) | Rhythmic Factory | Solved | Solved | [Swift](Sources/Day05/Day05.swift) | [Tests](Tests/Day05Tests/Day05Tests.swift) |
 | [06](https://adventofcode.com/2026/day/6) | Obscured Airfield | Solved | Solved | [Swift](Sources/Day06/Day06.swift) | [Tests](Tests/Day06Tests/Day06Tests.swift) |
 | [07](https://adventofcode.com/2026/day/7) | Lava Flows | Solved | Solved | [Swift](Sources/Day07/Day07.swift) | [Tests](Tests/Day07Tests/Day07Tests.swift) |
+| 08 | Pending | Pending | Pending | [Starter](Sources/Day08/Day08.swift) | — |
 
 ## Day 1 · Dusty Shed
 
