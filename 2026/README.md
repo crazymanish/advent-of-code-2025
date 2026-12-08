@@ -13,7 +13,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [05](https://adventofcode.com/2026/day/5) | Rhythmic Factory | Solved | Solved | [Swift](Sources/Day05/Day05.swift) | [Tests](Tests/Day05Tests/Day05Tests.swift) |
 | [06](https://adventofcode.com/2026/day/6) | Obscured Airfield | Solved | Solved | [Swift](Sources/Day06/Day06.swift) | [Tests](Tests/Day06Tests/Day06Tests.swift) |
 | [07](https://adventofcode.com/2026/day/7) | Lava Flows | Solved | Solved | [Swift](Sources/Day07/Day07.swift) | [Tests](Tests/Day07Tests/Day07Tests.swift) |
-| 08 | Pending | Pending | Pending | [Starter](Sources/Day08/Day08.swift) | — |
+| [08](https://adventofcode.com/2026/day/8) | Word Pass | Solved | Solved | [Swift](Sources/Day08/Day08.swift) | [Tests](Tests/Day08Tests/Day08Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -156,6 +156,27 @@ For M clues and N distinct names, each part takes O(M × N²) time and
 O(M + N²) space in the worst case. The solver stores only nonzero
 coefficients, so a clue that mentions few names starts with a small row.
 
+## Day 8 · Word Pass
+
+Step `n` appends `n` letters, so after that step the string has grown by
+`n × (n + 1) / 2` letters. Binary search finds the first step whose string
+is long enough to contain a requested position. That step copied its source
+backward, so the first letter of the appended block came from the last
+letter of the source range. Follow that relationship back until the
+position lands in the seed. For example, step 2 copies `bc` as `cb`, so
+position 7 in the example comes from position 3.
+
+- **Part 1** traces each requested letter starting at the given position.
+  The example starts at `60` and gives `dceacbed`.
+- **Part 2** adds `100000000000000` to the starting position and traces
+  the letters the same way. The shifted example gives `edebcaac` without
+  building the expanded string.
+
+After parsing, both parts take O(L log(P + 1)) time and O(L) extra space
+for L password letters ending at position P. Each backward jump reduces
+the index to roughly its square root, so the binary searches get cheaper
+at each jump. The stored seed uses O(S) space for S letters.
+
 ## Getting started
 
 From this directory:
@@ -169,6 +190,7 @@ swift run Day04
 swift run Day05
 swift run Day06
 swift run Day07
+swift run Day08
 swift test
 ```
 
