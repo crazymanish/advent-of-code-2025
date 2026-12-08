@@ -14,6 +14,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [06](https://adventofcode.com/2026/day/6) | Obscured Airfield | Solved | Solved | [Swift](Sources/Day06/Day06.swift) | [Tests](Tests/Day06Tests/Day06Tests.swift) |
 | [07](https://adventofcode.com/2026/day/7) | Lava Flows | Solved | Solved | [Swift](Sources/Day07/Day07.swift) | [Tests](Tests/Day07Tests/Day07Tests.swift) |
 | [08](https://adventofcode.com/2026/day/8) | Word Pass | Solved | Solved | [Swift](Sources/Day08/Day08.swift) | [Tests](Tests/Day08Tests/Day08Tests.swift) |
+| 09 | Pending | Pending | Pending | [Starter](Sources/Day09/Day09.swift) | — |
 
 ## Day 1 · Dusty Shed
 
