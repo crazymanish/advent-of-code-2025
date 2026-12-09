@@ -14,7 +14,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [06](https://adventofcode.com/2026/day/6) | Obscured Airfield | Solved | Solved | [Swift](Sources/Day06/Day06.swift) | [Tests](Tests/Day06Tests/Day06Tests.swift) |
 | [07](https://adventofcode.com/2026/day/7) | Lava Flows | Solved | Solved | [Swift](Sources/Day07/Day07.swift) | [Tests](Tests/Day07Tests/Day07Tests.swift) |
 | [08](https://adventofcode.com/2026/day/8) | Word Pass | Solved | Solved | [Swift](Sources/Day08/Day08.swift) | [Tests](Tests/Day08Tests/Day08Tests.swift) |
-| 09 | Pending | Pending | Pending | [Starter](Sources/Day09/Day09.swift) | — |
+| [09](https://adventofcode.com/2026/day/9) | Soft Serve Machine | Solved | Solved | [Swift](Sources/Day09/Day09.swift) | [Tests](Tests/Day09Tests/Day09Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -178,6 +178,33 @@ for L password letters ending at position P. Each backward jump reduces
 the index to roughly its square root, so the binary searches get cheaper
 at each jump. The stored seed uses O(S) space for S letters.
 
+## Day 9 · Soft Serve Machine
+
+Give each damaged cell all six trace shapes as candidates. Neighboring
+cells must agree about the connection on their shared edge. Edges of the
+board and obstructions cannot connect. Whenever a cell loses a candidate,
+check its neighbors again because they may now be able to rule out more shapes.
+
+- **Part 1** stops when these local checks cannot narrow the choices
+  any further. In the first example, the top-left cell can only turn down
+  and right, making it an `F`. The cell just left of the first obstruction
+  becomes a `7`. Together they force a horizontal trace between them.
+  Add the print time only for cells with one known shape, multiplying each
+  base time by `1 + row + 1000 × column` with zero-based positions.
+  The first example totals `290521` microseconds.
+- **Part 2** also tracks which cells are joined by forced connections. If
+  an optional edge would close a loop before it includes every trace, rule
+  it out and repeat the local checks. If choices remain, try the fewest
+  available shapes at one cell and backtrack if a choice fails. The fully
+  repaired first example totals `662985` microseconds.
+
+Part 1 takes O(N) time and space for N cells because each cell can lose
+only a fixed number of candidates. For B cells still ambiguous after
+the local checks, Part 2 takes O(6^B × N² log N) worst-case time and
+O((B + 1) × N) space. Each pass over forced paths visits the board once
+with union and lookup operations, and each successful pass removes at
+least one candidate. Backtracking can keep a board per choice on its stack.
+
 ## Getting started
 
 From this directory:
@@ -192,6 +219,7 @@ swift run Day05
 swift run Day06
 swift run Day07
 swift run Day08
+swift run Day09
 swift test
 ```
 
