@@ -15,7 +15,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [07](https://adventofcode.com/2026/day/7) | Lava Flows | Solved | Solved | [Swift](Sources/Day07/Day07.swift) | [Tests](Tests/Day07Tests/Day07Tests.swift) |
 | [08](https://adventofcode.com/2026/day/8) | Word Pass | Solved | Solved | [Swift](Sources/Day08/Day08.swift) | [Tests](Tests/Day08Tests/Day08Tests.swift) |
 | [09](https://adventofcode.com/2026/day/9) | Soft Serve Machine | Solved | Solved | [Swift](Sources/Day09/Day09.swift) | [Tests](Tests/Day09Tests/Day09Tests.swift) |
-| 10 | Pending | Pending | Pending | [Starter](Sources/Day10/Day10.swift) | — |
+| [10](https://adventofcode.com/2026/day/10) | Icy Expanse | Solved | Solved | [Swift](Sources/Day10/Day10.swift) | [Tests](Tests/Day10Tests/Day10Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -206,6 +206,32 @@ O((B + 1) × N) space. Each pass over forced paths visits the board once
 with union and lookup operations, and each successful pass removes at
 least one candidate. Backtracking can keep a board per choice on its stack.
 
+## Day 10 · Icy Expanse
+
+The solver checks that each robot lives in a separate connected area with
+one shelter. Robots in separate areas cannot collide, so the solver can
+precompute where each direction sends a robot from every reachable tile.
+A direction blocked by a crystal leaves that robot in place. Shelter tiles
+still behave like paths when a robot receives another move.
+
+- **Part 1** uses breadth-first search to find each robot's shortest route
+  and adds the route lengths in that region. In the first example, the
+  three routes take `8 + 8 + 12 = 28` moves. Multiplying the three example
+  region totals gives `48384`.
+- **Part 2** searches states containing every robot's position. Each
+  broadcast applies one direction to the entire state. To guide the
+  search, the solver works backward from the shelters for each pair of
+  robots to find their minimum remaining broadcasts. The largest of
+  these pair distances is a lower bound for the whole region because
+  any solution for the group must also work for each pair. The example
+  minimums are `21`, `16`, and `34`, giving `11424`.
+
+Part 1 takes O(C) time and space including preprocessing, for C map cells.
+For a Part 2 region with K robots, P position pairs across all the pair
+tables, and R joint states, the search takes O(C + P + R × (K² + log R))
+time and O(C + P + R × K) space. R can grow with the product of the robots'
+area sizes.
+
 ## Getting started
 
 From this directory:
@@ -221,6 +247,7 @@ swift run Day06
 swift run Day07
 swift run Day08
 swift run Day09
+swift run Day10
 swift test
 ```
 

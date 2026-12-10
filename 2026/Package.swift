@@ -15,7 +15,7 @@ let package = Package(
         .executableTarget(name: "Day07", path: "Sources/Day07", exclude: ["input.txt"]),
         .executableTarget(name: "Day08", path: "Sources/Day08", exclude: ["input.txt"]),
         .executableTarget(name: "Day09", path: "Sources/Day09", exclude: ["input.txt"]),
-        .executableTarget(name: "Day10", path: "Sources/Day10"),
+        .executableTarget(name: "Day10", path: "Sources/Day10", exclude: ["input.txt"]),
         .testTarget(name: "Day01Tests", dependencies: ["Day01"], path: "Tests/Day01Tests"),
         .testTarget(name: "Day02Tests", dependencies: ["Day02"], path: "Tests/Day02Tests"),
         .testTarget(name: "Day03Tests", dependencies: ["Day03"], path: "Tests/Day03Tests"),
@@ -24,6 +24,7 @@ let package = Package(
         .testTarget(name: "Day06Tests", dependencies: ["Day06"], path: "Tests/Day06Tests"),
         .testTarget(name: "Day07Tests", dependencies: ["Day07"], path: "Tests/Day07Tests"),
         .testTarget(name: "Day08Tests", dependencies: ["Day08"], path: "Tests/Day08Tests"),
-        .testTarget(name: "Day09Tests", dependencies: ["Day09"], path: "Tests/Day09Tests")
+        .testTarget(name: "Day09Tests", dependencies: ["Day09"], path: "Tests/Day09Tests"),
+        .testTarget(name: "Day10Tests", dependencies: ["Day10"], path: "Tests/Day10Tests")
     ]
 )
