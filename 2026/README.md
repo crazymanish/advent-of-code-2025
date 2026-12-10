@@ -16,6 +16,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [08](https://adventofcode.com/2026/day/8) | Word Pass | Solved | Solved | [Swift](Sources/Day08/Day08.swift) | [Tests](Tests/Day08Tests/Day08Tests.swift) |
 | [09](https://adventofcode.com/2026/day/9) | Soft Serve Machine | Solved | Solved | [Swift](Sources/Day09/Day09.swift) | [Tests](Tests/Day09Tests/Day09Tests.swift) |
 | [10](https://adventofcode.com/2026/day/10) | Icy Expanse | Solved | Solved | [Swift](Sources/Day10/Day10.swift) | [Tests](Tests/Day10Tests/Day10Tests.swift) |
+| 11 | Pending | Pending | Pending | [Starter](Sources/Day11/Day11.swift) | — |
 
 ## Day 1 · Dusty Shed
 
