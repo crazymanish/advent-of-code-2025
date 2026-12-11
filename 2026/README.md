@@ -17,6 +17,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [09](https://adventofcode.com/2026/day/9) | Soft Serve Machine | Solved | Solved | [Swift](Sources/Day09/Day09.swift) | [Tests](Tests/Day09Tests/Day09Tests.swift) |
 | [10](https://adventofcode.com/2026/day/10) | Icy Expanse | Solved | Solved | [Swift](Sources/Day10/Day10.swift) | [Tests](Tests/Day10Tests/Day10Tests.swift) |
 | [11](https://adventofcode.com/2026/day/11) | Sprawling Warehouse | Solved | Solved | [Swift](Sources/Day11/Day11.swift) | [Tests](Tests/Day11Tests/Day11Tests.swift) |
+| 12 | Pending | Pending | Pending | [Starter](Sources/Day12/Day12.swift) | — |
 
 ## Day 1 · Dusty Shed
 
