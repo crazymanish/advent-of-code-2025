@@ -16,7 +16,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [08](https://adventofcode.com/2026/day/8) | Word Pass | Solved | Solved | [Swift](Sources/Day08/Day08.swift) | [Tests](Tests/Day08Tests/Day08Tests.swift) |
 | [09](https://adventofcode.com/2026/day/9) | Soft Serve Machine | Solved | Solved | [Swift](Sources/Day09/Day09.swift) | [Tests](Tests/Day09Tests/Day09Tests.swift) |
 | [10](https://adventofcode.com/2026/day/10) | Icy Expanse | Solved | Solved | [Swift](Sources/Day10/Day10.swift) | [Tests](Tests/Day10Tests/Day10Tests.swift) |
-| 11 | Pending | Pending | Pending | [Starter](Sources/Day11/Day11.swift) | — |
+| [11](https://adventofcode.com/2026/day/11) | Sprawling Warehouse | Solved | Solved | [Swift](Sources/Day11/Day11.swift) | [Tests](Tests/Day11Tests/Day11Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -233,6 +233,32 @@ tables, and R joint states, the search takes O(C + P + R × (K² + log R))
 time and O(C + P + R × K) space. R can grow with the product of the robots'
 area sizes.
 
+## Day 11 · Sprawling Warehouse
+
+- **Part 1** starts with `acc = 2026` and runs the program in order. Each
+  condition checks the value before the instruction. In the example, the
+  first instruction is skipped because `2026` is greater than `460`, then
+  `1538 - 2026` gives `-488`. The final example value is `3545`.
+- **Part 2** starts at the end with the range `2026...2026`. For each
+  instruction, work out which inputs could produce any current output.
+  Undo an addition by subtracting its constant. Undo `X - acc` by
+  subtracting each endpoint from `X` and reversing their order. For a
+  conditional instruction, keep these inputs only where the condition
+  is true. Also keep unchanged output values where the condition is false,
+  because those inputs would skip the instruction. Equality belongs to
+  the skipped branch for both `<` and `>`.
+
+For example, the final instruction adds `-359`, so it must have received
+`2385` to produce `2026`. The instruction before it is
+`4769 - acc if acc < 2385`. It can reach `2385` either by reflecting
+`2384` or by leaving `2385` alone. These two inputs merge into one range,
+`2384...2385`. Repeating this process leaves 40 locations in the example.
+
+After parsing N instructions, Part 1 takes O(N) time and O(1) extra space.
+Part 2 takes O(N × R log(R + 1)) time and O(R) extra space, where R is the
+largest number of disjoint ranges at any step. It counts every integer in
+each final range without enumerating the locations.
+
 ## Getting started
 
 From this directory:
@@ -249,6 +275,7 @@ swift run Day07
 swift run Day08
 swift run Day09
 swift run Day10
+swift run Day11
 swift test
 ```
 
