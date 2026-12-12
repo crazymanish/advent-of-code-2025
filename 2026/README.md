@@ -17,7 +17,7 @@ Swift solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 | [09](https://adventofcode.com/2026/day/9) | Soft Serve Machine | Solved | Solved | [Swift](Sources/Day09/Day09.swift) | [Tests](Tests/Day09Tests/Day09Tests.swift) |
 | [10](https://adventofcode.com/2026/day/10) | Icy Expanse | Solved | Solved | [Swift](Sources/Day10/Day10.swift) | [Tests](Tests/Day10Tests/Day10Tests.swift) |
 | [11](https://adventofcode.com/2026/day/11) | Sprawling Warehouse | Solved | Solved | [Swift](Sources/Day11/Day11.swift) | [Tests](Tests/Day11Tests/Day11Tests.swift) |
-| 12 | Pending | Pending | Pending | [Starter](Sources/Day12/Day12.swift) | — |
+| [12](https://adventofcode.com/2026/day/12) | Santa’s Workshop | Solved | Complete (no separate answer) | [Swift](Sources/Day12/Day12.swift) | [Tests](Tests/Day12Tests/Day12Tests.swift) |
 
 ## Day 1 · Dusty Shed
 
@@ -260,6 +260,28 @@ Part 2 takes O(N × R log(R + 1)) time and O(R) extra space, where R is the
 largest number of disjoint ranges at any step. It counts every integer in
 each final range without enumerating the locations.
 
+## Day 12 · Santa’s Workshop
+
+Start with each mundane room and find the shortest distances between its
+doorways. A room can then be represented by its doorways and these distances.
+A doorway that cannot reach any other exterior doorway is a dead end and
+can be dropped.
+
+- **Part 1** combines the room summaries from the bottom up. For each
+  template, join neighboring rooms where their doorways line up, charging
+  one step to cross. Find the shortest paths between the combined room's
+  exterior doorways and save that summary for the next level. Reusing the
+  summary for every copy of a room avoids building the full map. At the top,
+  take the shortest path from any left doorway to any right doorway of
+  room `T`. The example takes `40` steps with no recursive expansions and
+  `19472200` steps with eight.
+- **Part 2** is the finale and is complete without a separate answer.
+
+For each room at each level, with B exterior doorways, V graph nodes, and E
+edges, the shortest-path searches take O(B × (V + E) log(V + 1)) time and
+use O(V + E + B²) space for the graph, search, and resulting summary. The
+algorithm also keeps the room summaries for the levels it is combining.
+
 ## Getting started
 
 From this directory:
@@ -277,6 +299,7 @@ swift run Day08
 swift run Day09
 swift run Day10
 swift run Day11
+swift run Day12
 swift test
 ```
 
